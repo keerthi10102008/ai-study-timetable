@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Study Timetable Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+  <header class="hero"><div class="badge">✦ Smart Study Planner</div><h1>AI Study Timetable Generator</h1><p>Plan a focused week, prioritize difficult subjects, and export your study schedule.</p></header>
+  <section class="panel setup" aria-labelledby="setup-title">
+    <h2 id="setup-title">Create your plan</h2>
+    <form id="planner-form">
+      <div class="grid">
+        <label class="field wide">Subjects <span>Separate with commas</span><input id="subjects" value="Maths, Science, English, Computer" required></label>
+        <label class="field">Study hours per day <span>0.5 to 8 hours</span><input id="hours" type="number" min="0.5" max="8" step="0.5" value="4" required></label>
+        <label class="field">Most difficult subject <span>Gets extra sessions</span><input id="difficult" value="Maths"></label>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+      <div class="actions"><button class="primary" type="submit">✦ Generate timetable</button><button class="secondary" id="download" type="button" disabled>↓ Download CSV</button></div>
+    </form>
+  </section>
+  <section class="panel results" id="results" aria-labelledby="results-title" hidden>
+    <div class="result-top"><div><h2 id="results-title">Your study schedule</h2><p id="summary" class="muted"></p></div><div class="status">✓ Ready</div></div>
+    <div class="tabs" role="group" aria-label="Schedule view"><button id="weekly-btn" class="tab active" type="button" aria-pressed="true">Weekly view</button><button id="daily-btn" class="tab" type="button" aria-pressed="false">Daily view</button></div>
+    <div id="daily-picker" class="picker" hidden><label for="day-select">Select day</label><select id="day-select"></select></div>
+    <div class="table-wrap"><table><thead><tr><th>Day</th><th>Start time</th><th>End time</th><th>Subject</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="footnote">Sessions are 45 minutes or less, with 10-minute breaks when there is time. Study starts at 4:00 PM. This is a rule-based planner, not a trained AI model.</p>
+  </section>
+  <footer>Built for focused learning ✦</footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
